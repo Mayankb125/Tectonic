@@ -121,7 +121,7 @@ def validate_docker_compose(compose_yaml: str) -> dict:
         )
         
         print("   ✅ Sandbox Execution Successful!")
-        decoded = logs.decode("utf-8").strip()
+        decoded = logs.decode("utf-8").strip() if logs else ""
         summary = decoded or "Docker Compose configuration is valid. Schema and service definitions passed config -q."
         return {"status": "SUCCESS", "logs": summary}
         

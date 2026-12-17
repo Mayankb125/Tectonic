@@ -1,6 +1,7 @@
 streamlit
 beautifulsoup4
 chromadb
+tokenizers<1.0.0
 requests
 langgraph
 langchain-core
@@ -9,3 +10,6 @@ docker
 python-dotenv
 pytest
 prometheus-client
+fastapi
+uvicorn
+httpx

@@ -115,7 +115,7 @@ selected_model_label = st.sidebar.selectbox(
         "GroqCloud: gpt-oss-120b (120B Heavyweight Reasoning)",
         "NVIDIA NIM: llama-3.2-11b-vision-instruct (NVIDIA Cloud GPU)"
     ],
-    index=0
+    index=2
 )
 
 if "qwen3.8-27b" in selected_model_label:

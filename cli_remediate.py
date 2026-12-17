@@ -65,7 +65,9 @@ def main():
         "rejection_reason": None,
         "sandbox_logs": None,
         "original_code": original_code,
-        "model_choice": args.model
+        "model_choice": args.model,
+        "explanation": None,
+        "graph_metrics": None,
     }
     
     result = app.invoke(initial_state)

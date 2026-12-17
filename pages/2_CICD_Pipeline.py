@@ -248,7 +248,7 @@ Payload:
             "rejection_reason": None,
             "sandbox_logs": None,
             "original_code": broken_code,
-            "model_choice": "ollama:qwen2.5-coder:3b"
+            "model_choice": "groq:openai/gpt-oss-120b"
         }
         res_state = app.invoke(pipeline_input)
     

@@ -368,7 +368,7 @@ class RagQueryRequest(BaseModel):
 
 class RagChatRequest(BaseModel):
     message: str
-    model_choice: str = "freellmapi:auto"
+    model_choice: str = "groq:openai/gpt-oss-120b"
     guardrail_enabled: bool = True
     strategy: str = "hybrid"
     top_k: int = 4

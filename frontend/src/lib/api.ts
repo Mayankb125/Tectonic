@@ -4,7 +4,7 @@ export const API_BASE =
 export const AVAILABLE_MODELS = [
   { id: "freellmapi:auto", label: "FreeLLMAPI (auto router)" },
   { id: "groq:openai/gpt-oss-120b", label: "Groq • gpt-oss-120b" },
-  { id: "groq:llama-3.3-70b-versatile", label: "Groq • llama-3.3-70b" },
+  { id: "groq:qwen/qwen3.8-27b", label: "Groq • qwen3.8-27b" },
   { id: "ollama:qwen2.5-coder:3b", label: "Ollama • qwen2.5-coder:3b" },
 ];
 

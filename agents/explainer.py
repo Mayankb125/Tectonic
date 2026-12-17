@@ -51,7 +51,7 @@ Keep your explanation clear, educational, and concise. Do not reprint the entire
         print(f"⚠️ [Explainer]: LLM explanation query encountered an issue ({e}). Using deterministic fallback audit.")
         explanation = (
             f"### 1. Root Cause Analysis\n"
-            f"Syntax or schema discrepancy detected in `{target_file}` causing pipeline failure.\n\n"
+            f"Syntax or schema discrepancy detected in `{target}` causing pipeline failure.\n\n"
             f"### 2. Compiler & Parser Mechanics\n"
             f"The manifest failed pre-flight schema validation checks.\n\n"
             f"### 3. Remediation & Verification Impact\n"

@@ -79,7 +79,7 @@ export function RagStudio() {
   const fileUploadRef = useRef<HTMLInputElement | null>(null);
 
   // Chatbot state
-  const [modelChoice, setModelChoice] = useState(AVAILABLE_MODELS[0].id);
+  const [modelChoice, setModelChoice] = useState(AVAILABLE_MODELS[1].id);
   const [guardrailOn, setGuardrailOn] = useState(true);
   const [chatInput, setChatInput] = useState("");
   const [sending, setSending] = useState(false);

@@ -52,6 +52,7 @@ tectonic_summary.json
 # Next.js frontend & runtime ops state
 frontend/node_modules/
 frontend/.next/
+frontend/next-env.d.ts
 *.tsbuildinfo
 scaling/autoscaler_state.json
 scaling/policy.json
