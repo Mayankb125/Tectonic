@@ -137,7 +137,7 @@ export function LiveOpsStudio() {
             Real Docker Horizontal Auto-Scaler &amp; Nagios Core Active Watchdog
           </h2>
           <p className="text-xs text-fg-muted mt-0.5">
-            Backed by live Linux cgroup stats (`container.stats()`), Nginx DNS round-robin (`:8085`), and Nagios Event Handler recovery (`:8080`).
+            Backed by live Linux cgroup stats (`container.stats()`), Nginx DNS round-robin (`:8085`), and Nagios Event Handler recovery (`:8088`).
           </p>
         </div>
 
@@ -243,7 +243,7 @@ export function LiveOpsStudio() {
 
         <div className="rounded-panel border border-line bg-surface p-4">
           <div className="text-[11px] font-mono text-fg-muted flex items-center gap-1.5">
-            <ShieldCheck className="w-3.5 h-3.5 text-ai" /> Nagios Core (:8080)
+            <ShieldCheck className="w-3.5 h-3.5 text-ai" /> Nagios Core (:8088)
           </div>
           <div className="mt-1.5 flex items-center justify-between">
             <span
@@ -256,7 +256,7 @@ export function LiveOpsStudio() {
               {ops?.nagios.reachable ? "LIVE GUI" : "FALLBACK PROBE"}
             </span>
             <a
-              href="http://localhost:8080/nagios/cgi-bin/status.cgi?host=all"
+              href={`${ops?.nagios.gui_url || "http://localhost:8088"}/nagios/cgi-bin/status.cgi?host=all`}
               target="_blank"
               rel="noreferrer"
               className="text-xs font-mono text-accent-fg hover:underline flex items-center gap-1"
@@ -550,12 +550,12 @@ export function LiveOpsStudio() {
             </p>
           </div>
           <a
-            href="http://localhost:8080/nagios/cgi-bin/status.cgi?host=all"
+            href={`${ops?.nagios.gui_url || "http://localhost:8088"}/nagios/cgi-bin/status.cgi?host=all`}
             target="_blank"
             rel="noreferrer"
             className="rounded-control border border-line-strong bg-raised hover:bg-overlay px-3 py-1.5 text-xs font-mono text-accent-fg flex items-center gap-1.5"
           >
-            Open Nagios Live Services (:8080) <ExternalLink className="w-3 h-3" />
+            Open Nagios Live Services (:8088) <ExternalLink className="w-3 h-3" />
           </a>
         </div>
 

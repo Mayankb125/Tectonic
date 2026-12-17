@@ -424,10 +424,12 @@ def _probe_http(url: str, timeout: float = 2.0) -> dict[str, Any]:
 
 
 def _fetch_nagios_services() -> dict[str, Any]:
-    """Queries Nagios Core's built-in statusjson.cgi if Nagios (:8080) is reachable."""
+    """Queries Nagios Core's built-in statusjson.cgi if Nagios (:8088) is reachable."""
     nagios_user = os.getenv("NAGIOSADMIN_USER", "nagiosadmin")
     nagios_pass = os.getenv("NAGIOS_ADMIN_PASSWORD", "tectonic")
-    url = "http://localhost:8080/nagios/cgi-bin/statusjson.cgi?query=servicelist&details=true"
+    nagios_port = os.getenv("NAGIOS_PORT", "8088")
+    gui_url = f"http://localhost:{nagios_port}"
+    url = f"{gui_url}/nagios/cgi-bin/statusjson.cgi?query=servicelist&details=true"
     try:
         r = requests.get(url, auth=(nagios_user, nagios_pass), timeout=2.5)
         if r.status_code == 200:
@@ -450,7 +452,7 @@ def _fetch_nagios_services() -> dict[str, Any]:
                             "event_handler_enabled": details.get("event_handler_enabled", False),
                         }
                     )
-            return {"reachable": True, "gui_url": "http://localhost:8080", "services": items}
+            return {"reachable": True, "gui_url": gui_url, "services": items}
     except Exception:
         pass
 
@@ -479,7 +481,7 @@ def _fetch_nagios_services() -> dict[str, Any]:
                 "event_handler_enabled": has_eh,
             }
         )
-    return {"reachable": False, "gui_url": "http://localhost:8080", "services": services}
+    return {"reachable": False, "gui_url": gui_url, "services": services}
 
 
 @api.get("/api/health")

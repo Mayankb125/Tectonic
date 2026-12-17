@@ -47,7 +47,7 @@ services:
       - NAGIOSADMIN_PASS=${NAGIOS_ADMIN_PASSWORD:-tectonic}
       - TECTONIC_WEBHOOK_URL=http://host.docker.internal:8001/api/ops/nagios-event
     ports:
-      - "8080:80"
+      - "${NAGIOS_PORT:-8088}:80"
     volumes:
       - ./nagios/tectonic.cfg:/opt/nagios/etc/objects/tectonic.cfg:ro
     extra_hosts:
